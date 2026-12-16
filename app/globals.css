@@ -24,3 +24,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.fancy-gradient {
+  @apply bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500;
+}

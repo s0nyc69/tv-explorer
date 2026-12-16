@@ -23,7 +23,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="fixed z-1 top-0 left-0 right-0 p-4 fancy-gradient text-white">
+          <div className="max-w-5xl mx-auto flex justify-between">
+            <h1 className="text-xl font-bold">📺 My TV Explorer</h1>
+            <nav className="flex gap-4">
+              <a href="/" className="hover:underline">
+                Home
+              </a>
+              <a href="/shows" className="hover:underline">
+                Shows
+              </a>
+            </nav>
+          </div>
+        </header>
+        <main className="flex-1 pt-20">{children}</main>
+      </body>
     </html>
   );
 }
