@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import NavLink from "./NavLink";
 import RandomButton from "./RandomButton";
 import "./globals.css";
@@ -28,9 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <header className="fixed z-1 top-0 left-0 right-0 p-4 fancy-gradient text-white">
           <div className="max-w-5xl mx-auto flex justify-between">
-            <h1 className="text-xl font-bold">📺 My TV Explorer</h1>
+            <h1 className="text-xl font-bold">
+              <Link href="/">
+              📺 My TV Explorer
+              </Link>
+              </h1>
             <nav className="flex gap-4">
-              <NavLink href="/">Home</NavLink>
               <NavLink href="/shows">Shows</NavLink>
               <NavLink href="/watchlist">Watchlist</NavLink>
               <RandomButton />

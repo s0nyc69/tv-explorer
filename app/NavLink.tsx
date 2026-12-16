@@ -18,5 +18,5 @@ export default function NavLink({ href, children }: NavLinkProps) {
 
 function ActiveNavLink({ href, children }: NavLinkProps) {
   const pathname = usePathname();
-  return <Link href={href} className={pathname === href ? "underline" : ""}>{children}</Link>;
+  return <Link href={href} className={pathname.startsWith(href) ? "underline" : ""}>{children}</Link>;
 }
