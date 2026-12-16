@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Show } from "../data";
+import WatchlistButton from "../WatchlistButton";
+import LikeButton from "../LikeButton";
 
 async function getShow(id: string): Promise<Show | null> {
   "use cache";
@@ -35,6 +37,7 @@ async function ShowDetails({ params }: { params: Promise<{ id: string }> }) {
             <Image
               src={show.image.medium}
               alt={`${show.name} poster`}
+              loading="eager"
               fill
               sizes="(max-width: 768px) 100vw, 40vw"
               className="object-cover"
@@ -55,6 +58,13 @@ async function ShowDetails({ params }: { params: Promise<{ id: string }> }) {
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {show.name}
           </h1>
+          <div className="flex gap-4">
+            <WatchlistButton
+              show={show}
+              className="fancy-gradient p-2 mt-5 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300 disabled:cursor-not-allowed disabled:opacity-60"
+            />
+            <LikeButton className="p-2 mt-5 inline-flex items-center gap-2 self-start rounded-full text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-300 disabled:cursor-not-allowed disabled:opacity-60" />
+          </div>
 
           <ul className="mt-6 flex flex-wrap gap-2">
             {show.genres.length > 0 ? (
